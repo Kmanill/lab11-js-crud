@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Форма додавання / редагування курсу">
+  <title>Курс — Владислав Данюк</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/responsive.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/api.js"  defer></script>
+  <script src="../js/ui.js"   defer></script>
+  <script src="../js/form.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-logo">Vladyslav Danyuk</div>
+      <nav class="site-nav" id="site-nav">
+        <ul class="nav-list" id="nav-list">
+          <li><a href="../index.html" class="nav-link" data-page="index">Головна</a></li>
+          <li><a href="catalog.html" class="nav-link" data-page="catalog">Каталог</a></li>
+          <li><a href="about.html"   class="nav-link" data-page="about">Про мене</a></li>
+          <li><a href="contact.html" class="nav-link" data-page="contact">Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="header-controls">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Перемкнути тему">🌙</button>
+        <button class="burger-btn" id="burger-btn" aria-label="Відкрити меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+
+      <!-- Заголовок змінюється JS залежно від режиму create / edit (Б4) -->
+      <div class="page-title-row">
+        <h1 id="form-page-title">Додати курс</h1>
+        <a href="catalog.html" class="btn btn-secondary">← Назад до каталогу</a>
+      </div>
+
+      <!-- Стан: завантаження даних для редагування -->
+      <div id="form-loading" class="state-block" hidden>
+        <div class="sk-row" style="max-width:480px;height:24px;margin-bottom:12px"></div>
+        <div class="sk-row" style="max-width:360px;height:18px"></div>
+      </div>
+
+      <!-- Стан: помилка завантаження -->
+      <div id="form-error" class="state-block error-state" hidden>
+        <p class="state-icon">⚠️</p>
+        <p id="form-error-text">Не вдалося завантажити дані курсу.</p>
+        <a href="catalog.html" class="btn btn-secondary">← Назад до каталогу</a>
+      </div>
+
+      <div class="card form-card" id="form-card">
+        <form id="item-form" novalidate>
+          <input type="hidden" id="item-id" name="id">
+
+          <div class="form-group">
+            <label for="f-title">Назва курсу <span class="required-mark">*</span></label>
+            <input type="text" id="f-title" name="title" placeholder="Введіть назву курсу" maxlength="80">
+            <span class="field-error" id="err-title" hidden></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-category">Категорія <span class="required-mark">*</span></label>
+              <select id="f-category" name="category">
+                <option value="">— Оберіть —</option>
+                <option value="frontend">Front-end</option>
+                <option value="backend">Back-end</option>
+                <option value="design">Дизайн</option>
+                <option value="tools">Інструменти</option>
+              </select>
+              <span class="field-error" id="err-category" hidden></span>
+            </div>
+
+            <div class="form-group">
+              <label for="f-status">Статус <span class="required-mark">*</span></label>
+              <select id="f-status" name="status">
+                <option value="published">Опубліковано</option>
+                <option value="draft">Чернетка</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-price">Ціна (грн)</label>
+              <input type="number" id="f-price" name="price" min="0" max="99999" placeholder="0 = безкоштовно">
+              <span class="field-error" id="err-price" hidden></span>
+            </div>
+
+            <div class="form-group">
+              <label for="f-rating">Рейтинг (0–5)</label>
+              <input type="number" id="f-rating" name="rating" min="0" max="5" step="0.1" placeholder="4.5">
+              <span class="field-error" id="err-rating" hidden></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="f-level">Рівень</label>
+            <select id="f-level" name="level">
+              <option value="beginner">Початківець</option>
+              <option value="intermediate">Середній</option>
+              <option value="advanced">Просунутий</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="f-description">Опис <span class="required-mark">*</span></label>
+            <textarea id="f-description" name="description" rows="4"
+                      placeholder="Короткий опис курсу..." maxlength="300"></textarea>
+            <span class="char-counter" id="desc-counter">0 / 300</span>
+            <span class="field-error" id="err-description" hidden></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-accent" id="submit-btn">Зберегти</button>
+            <a href="catalog.html" class="btn btn-secondary">Скасувати</a>
+          </div>
+
+        </form>
+      </div>
+
+    </section>
+  </main>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Повернутися вгору" hidden>↑</button>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="footer-year"></span> Владислав Данюк. Всі права захищено.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

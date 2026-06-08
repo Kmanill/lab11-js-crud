@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Особистий сайт Владислава Данюка — студента-розробника.">
+  <title>Мій сайт — Владислав Данюк</title>
+  <link rel="stylesheet" href="./styles/style.css">
+  <link rel="stylesheet" href="./styles/responsive.css">
+  <script src="./js/main.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-logo">Vladyslav Danyuk</div>
+      <nav class="site-nav" id="site-nav">
+        <ul class="nav-list" id="nav-list">
+          <li><a href="index.html"          class="nav-link" data-page="index">Головна</a></li>
+          <li><a href="pages/catalog.html"  class="nav-link" data-page="catalog">Каталог</a></li>
+          <li><a href="pages/about.html"    class="nav-link" data-page="about">Про мене</a></li>
+          <li><a href="pages/contact.html"  class="nav-link" data-page="contact">Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="header-controls">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Перемкнути тему">🌙</button>
+        <button class="burger-btn" id="burger-btn" aria-label="Відкрити меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section hero-section">
+      <h1>Мій сайт — Владислав Данюк</h1>
+      <p>
+        Привіт! Мене звати <strong>Владислав Данюк</strong> — студент-розробник.
+        Цей проєкт — повноцінний мінісайт із HTML, CSS, JavaScript та REST API.
+      </p>
+      <p>
+        Перегляньте <a href="pages/catalog.html">каталог курсів</a> з повним CRUD-управлінням,
+        або перейдіть на сторінку <a href="pages/about.html">Про мене</a>.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Технологічний стек проєкту</h2>
+      <div class="tech-grid">
+        <div class="card tech-card"><h3>HTML5</h3><p>Семантична розмітка, форми, медіа</p></div>
+        <div class="card tech-card"><h3>CSS3</h3><p>Flexbox, Grid, змінні, адаптивність</p></div>
+        <div class="card tech-card"><h3>JavaScript</h3><p>fetch, async/await, DOM, LocalStorage</p></div>
+        <div class="card tech-card"><h3>REST API</h3><p>GET / POST / PATCH / DELETE через json-server</p></div>
+      </div>
+    </section>
+  </main>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Повернутися вгору" hidden>↑</button>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="footer-year"></span> Владислав Данюк. Всі права захищено.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

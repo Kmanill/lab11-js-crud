@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Каталог курсів — CRUD управління">
+  <title>Каталог курсів — Владислав Данюк</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/responsive.css">
+  <script src="../js/main.js"    defer></script>
+  <script src="../js/api.js"     defer></script>
+  <script src="../js/ui.js"      defer></script>
+  <script src="../js/catalog.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-logo">Vladyslav Danyuk</div>
+      <nav class="site-nav" id="site-nav">
+        <ul class="nav-list" id="nav-list">
+          <li><a href="../index.html"  class="nav-link" data-page="index">Головна</a></li>
+          <li><a href="catalog.html"  class="nav-link" data-page="catalog">Каталог</a></li>
+          <li><a href="about.html"    class="nav-link" data-page="about">Про мене</a></li>
+          <li><a href="contact.html"  class="nav-link" data-page="contact">Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="header-controls">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Перемкнути тему">🌙</button>
+        <button class="burger-btn" id="burger-btn" aria-label="Відкрити меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+
+      <div class="page-title-row">
+        <h1>Каталог курсів</h1>
+        <a href="item-form.html" class="btn btn-accent">+ Додати курс</a>
+      </div>
+
+      <!-- Панель керування -->
+      <div class="catalog-controls">
+        <input type="text" id="catalog-search" class="control-input" placeholder="Пошук..." aria-label="Пошук">
+        <select id="filter-category" class="control-select" aria-label="Фільтр за категорією">
+          <option value="all">Всі категорії</option>
+          <option value="frontend">Front-end</option>
+          <option value="backend">Back-end</option>
+          <option value="design">Дизайн</option>
+          <option value="tools">Інструменти</option>
+        </select>
+        <select id="filter-status" class="control-select" aria-label="Фільтр за статусом">
+          <option value="all">Всі статуси</option>
+          <option value="published">Опубліковано</option>
+          <option value="draft">Чернетка</option>
+        </select>
+        <select id="sort-select" class="control-select" aria-label="Сортування">
+          <option value="default">Без сортування</option>
+          <option value="title">Назва А→Я</option>
+          <option value="price">Ціна ↑</option>
+          <option value="rating">Рейтинг ↓</option>
+        </select>
+      </div>
+
+      <!-- Стан: завантаження -->
+      <div id="state-loading" class="state-block" hidden>
+        <div class="skeleton-table">
+          <div class="sk-row"></div><div class="sk-row"></div>
+          <div class="sk-row"></div><div class="sk-row"></div>
+        </div>
+      </div>
+
+      <!-- Стан: помилка -->
+      <div id="state-error" class="state-block error-state" hidden>
+        <p class="state-icon">⚠️</p>
+        <p id="error-text">Не вдалося підключитися до сервера.</p>
+        <p class="state-hint">Переконайтесь, що json-server запущено: <code>npx json-server db.json --port 3000</code></p>
+        <button class="btn" id="retry-btn">Спробувати ще раз</button>
+      </div>
+
+      <!-- Стан: порожній результат -->
+      <div id="state-empty" class="state-block empty-state" hidden>
+        <p class="state-icon">📭</p>
+        <p>За вашим запитом нічого не знайдено.</p>
+        <button class="btn btn-secondary" id="reset-btn">Скинути фільтри</button>
+      </div>
+
+      <!-- Таблиця записів -->
+      <div class="table-wrapper" id="table-wrapper" hidden>
+        <table class="styled-table" id="items-table">
+          <thead>
+            <tr>
+              <th>Назва</th>
+              <th>Категорія</th>
+              <th>Статус</th>
+              <th>Рейтинг</th>
+              <th>Ціна</th>
+              <th class="col-actions">Дії</th>
+            </tr>
+          </thead>
+          <tbody id="items-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Пагінація -->
+      <div class="pagination" id="pagination" hidden>
+        <button class="btn btn-secondary btn-sm" id="page-prev" aria-label="Попередня">‹</button>
+        <span class="page-info" id="page-info"></span>
+        <button class="btn btn-secondary btn-sm" id="page-next" aria-label="Наступна">›</button>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Модальне підтвердження видалення (Б5) -->
+  <div class="modal-overlay" id="delete-modal" hidden role="dialog" aria-modal="true">
+    <div class="modal-content modal-small">
+      <h3>Видалити курс?</h3>
+      <p id="delete-modal-text">Цю дію не можна скасувати.</p>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="confirm-delete-btn">Видалити</button>
+        <button class="btn btn-secondary" id="cancel-delete-btn">Скасувати</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast-повідомлення -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Повернутися вгору" hidden>↑</button>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="footer-year"></span> Владислав Данюк. Всі права захищено.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

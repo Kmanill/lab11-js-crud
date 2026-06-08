@@ -1,0 +1,45 @@
+@media (max-width: 768px) {
+  .container { width: calc(100% - 20px); }
+
+  .burger-btn { display: flex; }
+  .site-nav {
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--color-primary-dark, #153a66);
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+  }
+  .site-nav.is-open { max-height: 340px; padding: 8px 0 16px; }
+  .nav-list { flex-direction: column; gap: 2px; padding: 0 16px; }
+  .nav-link  { display: block; padding: 11px 16px; }
+  .header-inner { position: relative; flex-wrap: wrap; }
+
+  h1 { font-size: 1.4rem; }
+
+  .catalog-controls { flex-direction: column; align-items: stretch; }
+  .control-input, .control-select { min-width: unset; width: 100%; }
+
+  .page-title-row { flex-direction: column; align-items: flex-start; }
+
+  .form-row { flex-direction: column; gap: 0; }
+  .form-card { max-width: 100%; }
+  .form-actions { flex-direction: column; }
+  .btn-submit { flex: none; width: 100%; }
+
+  .two-column { flex-direction: column; }
+  .media-player { max-width: 100%; }
+
+  .tech-grid { grid-template-columns: 1fr 1fr; }
+
+  .modal-actions { flex-direction: column; }
+
+  .back-to-top { bottom: 16px; right: 14px; }
+  .toast-container { right: 12px; bottom: 70px; }
+}
+
+@media (max-width: 480px) {
+  body { font-size: 15px; }
+  .section { padding: 18px 0; }
+  .card { padding: 16px; }
+  .tech-grid { grid-template-columns: 1fr; }
+  .site-footer { margin-top: 32px; }
+}

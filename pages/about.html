@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Про мене — Владислав Данюк</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/responsive.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-logo">Vladyslav Danyuk</div>
+      <nav class="site-nav" id="site-nav">
+        <ul class="nav-list" id="nav-list">
+          <li><a href="../index.html" class="nav-link" data-page="index">Головна</a></li>
+          <li><a href="catalog.html" class="nav-link" data-page="catalog">Каталог</a></li>
+          <li><a href="about.html"   class="nav-link" data-page="about">Про мене</a></li>
+          <li><a href="contact.html" class="nav-link" data-page="contact">Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="header-controls">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Перемкнути тему">🌙</button>
+        <button class="burger-btn" id="burger-btn" aria-label="Відкрити меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <h1>Про мене</h1>
+      <p>Мене звати <strong>Владислав Данюк</strong>. Я студент спеціальності «Комп'ютерні науки» та захоплений веб-розробник-початківець.</p>
+      <p>Моя мета — стати кваліфікованим Front-end розробником та створювати зручні та швидкі веб-застосунки.</p>
+    </section>
+    <section class="section">
+      <h2>Медіа-матеріали</h2>
+      <div class="two-column">
+        <div class="card media-card">
+          <h3>Демо-відео</h3>
+          <video controls class="media-player">
+            <source src="../assets/media/demo.mp4" type="video/mp4">
+            <source src="../assets/media/demo.webm" type="video/webm">
+            <p>Браузер не підтримує відео. <a href="../assets/media/demo.mp4">Завантажити</a>.</p>
+          </video>
+        </div>
+        <div class="card media-card">
+          <h3>Аудіотрек</h3>
+          <audio controls class="audio-player">
+            <source src="../assets/media/demo.mp3" type="audio/mpeg">
+            <source src="../assets/media/demo.ogg" type="audio/ogg">
+            <p>Браузер не підтримує аудіо. <a href="../assets/media/demo.mp3">Завантажити</a>.</p>
+          </audio>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Повернутися вгору" hidden>↑</button>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="footer-year"></span> Владислав Данюк. Всі права захищено.</p>
+    </div>
+  </footer>
+</body>
+</html>
